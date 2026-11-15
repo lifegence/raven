@@ -64,11 +64,11 @@ export const formatRelativeDate = (timestamp?: string) => {
   if (!timestamp) return ""
   const d = getDateObject(timestamp)
   const startOfToday = dayjs().startOf("day")
-  if (d.isAfter(startOfToday)) return d.format("h:mm A")
+  if (d.isAfter(startOfToday)) return d.format(_("h:mm A"))
   if (d.isAfter(startOfToday.subtract(1, "day"))) return _("Yesterday")
   if (d.isAfter(startOfToday.subtract(6, "day"))) return d.format("dddd")
-  if (d.isSame(dayjs(), "year")) return d.format("MMM D")
-  return d.format("MMM D, YYYY")
+  if (d.isSame(dayjs(), "year")) return d.format(_("MMM D"))
+  return d.format(_("MMM D, YYYY"))
 }
 
 /**

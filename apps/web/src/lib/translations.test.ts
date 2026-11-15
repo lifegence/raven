@@ -1,5 +1,6 @@
-import { beforeEach, describe, expect, it, vi } from "vitest"
-import { loadTranslations } from "./translations"
+import { beforeEach, describe, expect, it, vi, afterEach } from "vitest"
+import dayjs from "dayjs"
+import { loadDayjsLocale, loadTranslations } from "./translations"
 
 const siteFetch = vi.fn()
 vi.mock("@lib/site", () => ({ siteFetch: (...args: unknown[]) => siteFetch(...args) }))
@@ -54,5 +55,27 @@ describe("loadTranslations", () => {
         siteFetch.mockRejectedValue(new Error("offline"))
         await loadTranslations({ lang: "tr", translations_version: "abc_1" })
         expect(window.frappe._messages).toEqual({})
+    })
+})
+
+describe("loadDayjsLocale", () => {
+    afterEach(() => { dayjs.locale("en") })
+
+    it("switches dayjs to the user's language", async () => {
+        await loadDayjsLocale("ja")
+        expect(dayjs("2026-11-17").format("dddd A")).toBe("火曜日 午前")
+    })
+
+    it("falls back to the base language and leaves English alone", async () => {
+        await loadDayjsLocale("pt-XX")
+        expect(dayjs.locale()).toBe("pt")
+        dayjs.locale("en")
+        await loadDayjsLocale("en-US")
+        expect(dayjs.locale()).toBe("en")
+    })
+
+    it("ignores a language dayjs does not know", async () => {
+        await loadDayjsLocale("xx")
+        expect(dayjs.locale()).toBe("en")
     })
 })

@@ -1,3 +1,4 @@
+import _ from "@lib/translate"
 import type { Message } from "@raven/types/common/Message"
 import { getDateObject } from "@lib/date"
 import { isThreadParent } from "@utils/messageUtils"
@@ -59,7 +60,7 @@ const timeOf = (message: Message): number => new Date(message.creation.split("."
 
 const dateBlockFor = (dateKey: string): DateBlock => ({
     message_type: "date",
-    creation: getDateObject(`${dateKey} 00:00:00`).format("Do MMMM YYYY"),
+    creation: getDateObject(`${dateKey} 00:00:00`).format(_("Do MMMM YYYY")),
     name: `date-${dateKey}`,
 })
 

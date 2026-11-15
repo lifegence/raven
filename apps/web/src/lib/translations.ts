@@ -1,3 +1,4 @@
+import dayjs from "dayjs"
 import { siteFetch } from "@lib/site"
 
 type Boot = { lang?: string; __messages?: Record<string, string>; translations_version?: string }
@@ -11,15 +12,35 @@ type Boot = { lang?: string; __messages?: Record<string, string>; translations_v
 // newest call may write, or a stale table arriving last would replace the current one.
 let newest = 0
 
+// dayjs locale files (weekday and month names, AM/PM, "3 days ago"), one small chunk each, so only
+// the user's language is downloaded. English is built into dayjs.
+type DayjsLocale = Exclude<Parameters<typeof dayjs.locale>[0], string | undefined>
+const DAYJS_LOCALES = import.meta.glob<{ default: DayjsLocale }>("../../../../node_modules/dayjs/esm/locale/*.js")
+
+export const loadDayjsLocale = async (lang?: string): Promise<void> => {
+    const code = (lang ?? "").toLowerCase()
+    if (!code || code === "en" || code.startsWith("en-")) return
+    const path = (c: string) => `../../../../node_modules/dayjs/esm/locale/${c}.js`
+    const load = DAYJS_LOCALES[path(code)] ?? DAYJS_LOCALES[path(code.split("-")[0])]
+    if (!load) return
+    try {
+        dayjs.locale((await load()).default)
+    } catch {
+        // Offline before the chunk was cached: dates stay in English.
+    }
+}
+
 export const loadTranslations = async (boot: Boot): Promise<void> => {
     const call = ++newest
     if (!window.frappe) window.frappe = {}
+    const locale = loadDayjsLocale(boot.lang)
     // Before the first await, so a boot that carries the table installs it at once.
     if (boot.__messages) {
         window.frappe._messages = boot.__messages
+        await locale
         return
     }
-    const table = boot.translations_version ? await fetchTranslations(boot) : {}
+    const [table] = await Promise.all([boot.translations_version ? fetchTranslations(boot) : {}, locale])
     if (call === newest) window.frappe._messages = table
 }
 

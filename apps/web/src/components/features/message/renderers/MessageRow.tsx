@@ -24,7 +24,7 @@ export const useMessageTimes = (creation: string) => {
     return useMemo(() => {
         try {
             const dateObject = getDateObject(creation)
-            let format = "h:mm a"
+            let format = _("h:mm a")
             let compactFormat = "h:mm"
             if (timeFormat === "24-hour") {
                 format = "HH:mm"
@@ -34,7 +34,7 @@ export const useMessageTimes = (creation: string) => {
             return {
                 shortTime: dateObject.format(format),
                 compactTime: dateObject.format(compactFormat),
-                longTime: dateObject.format(`Do MMMM YYYY, ${format}`),
+                longTime: dateObject.format(_("Do MMMM YYYY, {0}", [format])),
             }
         } catch {
             return { shortTime: creation, compactTime: creation, longTime: creation }

@@ -173,8 +173,8 @@ const SystemMessage: React.FC<SystemMessageProps> = ({ message, time, data }) =>
         try {
             const dateObj = getDateObject(time)
             return {
-                shortTime: dateObj.format(timeFormat === "12-hour" ? "hh:mm a" : "HH:mm"),
-                longTime: dateObj.format(timeFormat === "12-hour" ? "Do MMMM YYYY, hh:mm a" : "Do MMMM YYYY, HH:mm"),
+                shortTime: dateObj.format(timeFormat === "12-hour" ? _("hh:mm a") : "HH:mm"),
+                longTime: dateObj.format(_("Do MMMM YYYY, {0}", [timeFormat === "12-hour" ? _("hh:mm a") : "HH:mm"])),
             }
         }
         catch (error) {

@@ -100,7 +100,7 @@ const WorkspaceMembers = ({ workspaceID }: { workspaceID: string }) => {
                 accessorKey: "creation",
                 header: _("Joined"),
                 meta: { gridWidth: "minmax(140px,1fr)" } satisfies ListViewColumnMeta,
-                cell: ({ row }) => <span>{getDateObject(row.original.creation).format("Do MMMM YYYY")}</span>,
+                cell: ({ row }) => <span>{getDateObject(row.original.creation).format(_("Do MMMM YYYY"))}</span>,
             },
         ]
         if (isAdmin) {
