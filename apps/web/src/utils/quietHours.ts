@@ -1,3 +1,4 @@
+import _ from "@lib/translate"
 import dayjs from "dayjs"
 // Importing SYSTEM_TIMEZONE also guarantees lib/date ran its dayjs.extend
 // calls — the tz plugin is registered before we use dayjs().tz() here.
@@ -20,7 +21,7 @@ export const formatStoredTime = (stored: string | undefined, timeFormat: TimeFor
     if (!stored) return ""
     const [hours, minutes] = stored.split(":").map(Number)
     if (Number.isNaN(hours) || Number.isNaN(minutes)) return ""
-    return dayjs().hour(hours).minute(minutes).format(timeFormat === "12-hour" ? "h:mm A" : "HH:mm")
+    return dayjs().hour(hours).minute(minutes).format(timeFormat === "12-hour" ? _("h:mm A") : "HH:mm")
 }
 
 /** The org's working hours as a display range ("9:00 AM – 6:00 PM"), or null

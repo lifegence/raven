@@ -145,7 +145,7 @@ export const Emojis = () => {
             header: _('Added'),
             meta: { gridWidth: 'minmax(120px,1fr)', tabularNums: true } satisfies ListViewColumnMeta,
             cell: ({ row }) => (
-                <span>{getDateObject(row.original.creation).format("MMM Do, YYYY")}</span>
+                <span>{getDateObject(row.original.creation).format(_("MMM Do, YYYY"))}</span>
             )
         },
         {

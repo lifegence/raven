@@ -197,7 +197,7 @@ const ScheduleSummary = () => {
     const timeFormat = useAtomValue(timeFormatAtom)
 
     const formattedTime = time && /^\d{2}:\d{2}$/.test(time)
-        ? dayjs(`2000-01-01T${time}`).format(timeFormat === "12-hour" ? "h:mm A" : "HH:mm")
+        ? dayjs(`2000-01-01T${time}`).format(timeFormat === "12-hour" ? _("h:mm A") : "HH:mm")
         : null
 
     let summary: string | null = null

@@ -7,7 +7,7 @@ import _ from "@lib/translate"
 // pure dayjs + i18n, and every clock label takes the user's time format.
 
 /** The dayjs pattern for a clock time in the user's preferred format. */
-const clockFormat = (timeFormat: TimeFormat) => (timeFormat === "12-hour" ? "h:mm A" : "HH:mm")
+const clockFormat = (timeFormat: TimeFormat) => (timeFormat === "12-hour" ? _("h:mm A") : "HH:mm")
 
 /** Label for an HH:mm value in the user's time format: "9:15 PM" or "21:15". */
 export const formatTimeLabel = (hhmm: string, timeFormat: TimeFormat) =>
@@ -119,7 +119,7 @@ export const getScheduleMenuSections = (now: Dayjs = dayjs(), nextWorkingDay?: D
     ]
     if (nextWorkingDay && !nextWorkingDay.isSame(tomorrow, "day")) {
         // Weekday plus date, "Monday, 3 Jan": the name alone is ambiguous after a long break.
-        sections.push({ label: nextWorkingDay.format("dddd, D MMM"), slots: dayFor(nextWorkingDay) })
+        sections.push({ label: nextWorkingDay.format(_("dddd, D MMM")), slots: dayFor(nextWorkingDay) })
     }
     return sections.filter((s) => s.slots.length > 0)
 }

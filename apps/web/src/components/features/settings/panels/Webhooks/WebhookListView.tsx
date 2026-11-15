@@ -70,7 +70,7 @@ const WebhookListView = ({ onOpen, onCreate }: { onOpen: (id: string) => void; o
             accessorKey: "creation",
             header: _("Created On"),
             meta: { gridWidth: "minmax(0,1fr)", tabularNums: true } satisfies ListViewColumnMeta,
-            cell: ({ row }) => <span>{getDateObject(row.original.creation).format("MMM Do, YYYY")}</span>,
+            cell: ({ row }) => <span>{getDateObject(row.original.creation).format(_("MMM Do, YYYY"))}</span>,
         },
     ], [])
 

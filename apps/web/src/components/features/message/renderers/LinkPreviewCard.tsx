@@ -40,7 +40,7 @@ const metaLine = (preview: LinkPreviewData): string => {
         // accepts and Safari rejects. Strip it so both show the date. Anything that
         // still does not parse is dropped.
         const date = getDateObject(meta.published_on.replace(/^(\d{4}-\d{2}-\d{2})Z$/, "$1"))
-        if (date.isValid()) parts.push(date.format("MMM D, YYYY"))
+        if (date.isValid()) parts.push(date.format(_("MMM D, YYYY")))
     }
     if (typeof meta.points === "number") parts.push(`${meta.points} ${_("points")}`)
     if (typeof meta.comments === "number") parts.push(`${meta.comments} ${_("comments")}`)

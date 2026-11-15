@@ -32,7 +32,7 @@ export const PollQuestionHeader: React.FC<PollQuestionHeaderProps> = ({ poll, cl
             if (end.isSame(dayjs(), "day")) return _("This poll will end today at {0}.", [time])
             if (end.isSame(dayjs().add(1, "day"), "day")) return _("This poll will end tomorrow at {0}.", [time])
             return _("This poll will end on {0}.", [
-                end.format(timeFormat === "12-hour" ? "Do MMM YYYY - h:mma" : "Do MMM YYYY - HH:mm"),
+                end.format(timeFormat === "12-hour" ? _("Do MMM YYYY - h:mma") : _("Do MMM YYYY - HH:mm")),
             ])
         } catch {
             return _("This poll will end on a future date.")

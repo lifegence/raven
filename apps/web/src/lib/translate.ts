@@ -5,7 +5,7 @@ function _(txt: string, replace?: string[], context = null) {
     let translated_text = "";
 
     const key = txt; // txt.replace(/\n/g, "");
-    if (window.frappe) {
+    if (typeof window !== "undefined" && window.frappe) {
         if (context) {
             translated_text = window.frappe._messages?.[`${key}:${context}`];
         }
