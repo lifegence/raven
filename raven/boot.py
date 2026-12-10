@@ -9,6 +9,7 @@ from raven.frappe_cloud_push import (
 	is_push_setup_pending,
 	queue_push_setup,
 )
+from raven.message_translation.service import target_language
 
 
 def boot_session(bootinfo):
@@ -73,6 +74,11 @@ def boot_session(bootinfo):
 	bootinfo.raven_hide_read_receipts = 1 if hide_read_receipts else 0
 	bootinfo.raven_quiet_hours_nudge = quiet_hours_nudge if quiet_hours_nudge else "Nudge"
 	bootinfo.raven_onboarded = 1 if onboarded else 0
+
+	# Messages are translated into this language. No key = translation is off for the user.
+	translation_language = target_language(frappe.session.user)
+	if translation_language:
+		bootinfo.raven_translation_language = translation_language
 
 	# Quiet hours: outside these working hours the composer nudges toward (or
 	# defaults to, per the user's preference above) silent sends. Only shipped

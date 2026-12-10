@@ -4,6 +4,7 @@ import { Button } from "@components/ui/button"
 import { UserAvatar } from "@components/features/message/UserAvatar"
 import { EditableMessageBody, MessageContent } from "@components/features/message/renderers/MessageContent"
 import { BatchMediaGroups } from "@components/features/message/renderers/BatchMessageItem"
+import { MessageTranslation } from "@components/features/message/renderers/MessageTranslation"
 import { DocumentLinkInline, DocumentLinkRenderer } from "@components/features/message/renderers/DocumentLinkRenderer"
 import RichTextRenderer from "@components/features/message/renderers/RichTextRenderer"
 import { useUser } from "@hooks/useUser"
@@ -128,6 +129,7 @@ export const ThreadRootMessage = ({ threadID, parentID }: { threadID: string; pa
                                 <div className="space-y-2">
                                     <BatchMediaGroups messages={members} />
                                     {captionMember && <EditableMessageBody message={captionMember} />}
+                                    {captionMember && <MessageTranslation message={captionMember} />}
                                     {linkedDocMember && (
                                         <DocumentLinkRenderer
                                             doctype={linkedDocMember.link_doctype!}

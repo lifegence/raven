@@ -64,6 +64,9 @@ class RavenChannel(Document):
 		# delete all reactions when channel is deleted
 		frappe.db.delete("Raven Message Reaction", {"channel_id": self.name})
 
+		# delete all stored translations in the channel
+		frappe.db.delete("Raven Message Translation", {"channel_id": self.name})
+
 		# delete all reminders anchored in this channel
 		frappe.db.delete("Raven Reminder", {"channel_id": self.name})
 
