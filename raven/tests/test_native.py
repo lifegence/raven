@@ -46,6 +46,7 @@ APP_READS = (
 	"raven_hide_read_receipts",
 	"raven_quiet_hours_nudge",
 	"quiet_hours",
+	"raven_translation_language",
 	"link_preview_blocked_domains",
 	"frappe_meet_hosted_urls",
 	"push_notification_service",

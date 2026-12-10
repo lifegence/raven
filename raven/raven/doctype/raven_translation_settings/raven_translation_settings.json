@@ -1,0 +1,159 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "provider",
+  "api_key",
+  "model",
+  "effort",
+  "gemini_api_key",
+  "gemini_model",
+  "openai_api_key",
+  "openai_model",
+  "openai_base_url",
+  "column_break_1",
+  "languages",
+  "section_glossary",
+  "glossary",
+  "translation_context",
+  "section_notes",
+  "data_note"
+ ],
+ "fields": [
+  {
+   "default": "0",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled"
+  },
+  {
+   "default": "Anthropic Claude",
+   "fieldname": "provider",
+   "fieldtype": "Select",
+   "label": "Translation Engine",
+   "options": "Anthropic Claude\nGoogle Gemini\nOpenAI"
+  },
+  {
+   "description": "Leave empty to use the ANTHROPIC_API_KEY environment variable.",
+   "fieldname": "api_key",
+   "fieldtype": "Password",
+   "label": "Claude API Key",
+   "depends_on": "eval:doc.provider==\"Anthropic Claude\""
+  },
+  {
+   "default": "claude-opus-5",
+   "fieldname": "model",
+   "fieldtype": "Data",
+   "label": "Claude Model",
+   "depends_on": "eval:doc.provider==\"Anthropic Claude\""
+  },
+  {
+   "default": "low",
+   "description": "Lower effort answers faster; raise it if translations miss nuance. OpenAI: sent only when Base URL is empty.",
+   "fieldname": "effort",
+   "fieldtype": "Select",
+   "label": "Effort",
+   "options": "low\nmedium\nhigh",
+   "depends_on": "eval:[\"Anthropic Claude\",\"OpenAI\"].includes(doc.provider)"
+  },
+  {
+   "depends_on": "eval:doc.provider==\"Google Gemini\"",
+   "description": "Leave empty to use the GEMINI_API_KEY (or GOOGLE_API_KEY) environment variable.",
+   "fieldname": "gemini_api_key",
+   "fieldtype": "Password",
+   "label": "Gemini API Key"
+  },
+  {
+   "default": "gemini-2.5-flash",
+   "depends_on": "eval:doc.provider==\"Google Gemini\"",
+   "fieldname": "gemini_model",
+   "fieldtype": "Data",
+   "label": "Gemini Model"
+  },
+  {
+   "fieldname": "openai_api_key",
+   "fieldtype": "Password",
+   "label": "OpenAI API Key",
+   "depends_on": "eval:doc.provider==\"OpenAI\"",
+   "description": "Leave empty to use the OPENAI_API_KEY environment variable."
+  },
+  {
+   "fieldname": "openai_model",
+   "fieldtype": "Data",
+   "label": "OpenAI Model",
+   "default": "gpt-6-sol",
+   "depends_on": "eval:doc.provider==\"OpenAI\"",
+   "description": "With a Base URL, the model or deployment name of that service."
+  },
+  {
+   "fieldname": "openai_base_url",
+   "fieldtype": "Data",
+   "label": "Base URL",
+   "depends_on": "eval:doc.provider==\"OpenAI\"",
+   "description": "Optional. An OpenAI-compatible Chat Completions endpoint (e.g. the LiteLLM AI Gateway, Azure OpenAI, a self-hosted server). Empty = OpenAI."
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Optional. Comma-separated language codes to restrict translation to. Empty = every member receives messages in their own language (taken from the user's language setting).",
+   "fieldname": "languages",
+   "fieldtype": "Data",
+   "label": "Restrict to Languages"
+  },
+  {
+   "fieldname": "section_glossary",
+   "fieldtype": "Section Break",
+   "label": "Glossary"
+  },
+  {
+   "description": "One entry per line. \"term\" keeps the term untranslated; \"term => rendering\" fixes the rendering.",
+   "fieldname": "glossary",
+   "fieldtype": "Small Text",
+   "label": "Glossary"
+  },
+  {
+   "description": "Optional. Who is talking to whom, e.g. \"a Japanese company and a Vietnamese software development team\". Helps the translation choose the right tone and terms.",
+   "fieldname": "translation_context",
+   "fieldtype": "Small Text",
+   "label": "Translation Context"
+  },
+  {
+   "fieldname": "section_notes",
+   "fieldtype": "Section Break",
+   "label": "Data handling"
+  },
+  {
+   "default": "Message text is sent to the translation provider. Use a provider and contract that do not train on your data.",
+   "fieldname": "data_note",
+   "fieldtype": "Small Text",
+   "label": "Note",
+   "read_only": 1
+  }
+ ],
+ "issingle": 1,
+ "modified": "2026-12-10 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Raven",
+ "name": "Raven Translation Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

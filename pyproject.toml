@@ -14,7 +14,9 @@ dependencies = [
  "openai-agents>=0.17.2",
  "markitdown",
  "pandas",
- "google-cloud-documentai"
+ "google-cloud-documentai",
+ "anthropic>=1,<2",
+ "google-genai>=1,<3"
 ]
 
 [build-system]

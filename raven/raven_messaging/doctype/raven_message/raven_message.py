@@ -12,6 +12,7 @@ from pytz import timezone, utc
 
 from raven.api.raven_channel import get_peer_user_id_from_dm_users
 from raven.links import detect_provider, normalize_url
+from raven.message_translation.service import clear_translations
 from raven.notification import (
 	send_notification_for_message,
 	send_notification_to_topic,
@@ -892,6 +893,10 @@ class RavenMessage(Document):
 
 		self.queue_link_preview_processing()
 
+		# An edited message is translated again the next time it is shown.
+		if self.is_edited and self.has_value_changed("text"):
+			clear_translations(self.name)
+
 		# TEMP: this is a temp fix for the Desk interface
 		self.publish_deprecated_event_for_desk()
 
@@ -1017,6 +1022,8 @@ class RavenMessage(Document):
 	def on_trash(self):
 		# delete all the reactions for the message
 		frappe.db.delete("Raven Message Reaction", {"message": self.name})
+
+		clear_translations(self.name)
 
 		# Reminders anchored on this message; send_reminder's missing-source guard covers the race.
 		frappe.db.delete("Raven Reminder", {"message": self.name})

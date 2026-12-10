@@ -7,6 +7,7 @@ import { MessageAudio } from "./MessageAudio"
 import { DocumentLinkRenderer } from "./DocumentLinkRenderer"
 import { EditableMessageBody, MessageAttributes } from "./MessageContent"
 import { MessageLinkPreview } from "./LinkPreview"
+import { MessageTranslation } from "./MessageTranslation"
 import { MessageReactionsRow } from "./MessageReactions"
 import { MessageRow, MessageSenderLayout } from "./MessageRow"
 import { cn } from "@lib/utils"
@@ -159,6 +160,7 @@ export const BatchMessageItem = ({
             )}
             <BatchMediaGroups messages={block.messages} />
             {captionMember && <EditableMessageBody message={captionMember} bubble={isLeftRight} />}
+            {captionMember && <MessageTranslation message={captionMember} />}
             {/* Links live on the caption member (the server extracts them from its
                 text), so that's where the first-link preview hangs off a batch too. */}
             {captionMember && <MessageLinkPreview message={captionMember} />}
